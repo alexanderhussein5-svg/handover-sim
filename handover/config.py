@@ -40,7 +40,7 @@ SIM_PRESETS = {
 }
 globals().update(SIM_PRESETS[SIM_PRESET])
 WIFI_MIN = -72.0        # Wi-Fi below this (true RSSI) is unusable
-WIFI_GATE = -69.0       # strategies A and C only switch to Wi-Fi if the measured RSSI is above this
+WIFI_GATE = -69.0       # Shared Wi-Fi eligibility threshold
 
 # --- the definition of "failure" (placeholders: tune after pilot measurements) ---
 THR = 0.25          # usable-link threshold, normalised optical level (1.0 = directly under the LED)
@@ -72,8 +72,10 @@ BACK_HOLD = 10          # samples above BACK_LEVEL before returning to optical
 # --- strategy B: event-triggered (A5-style: serving weak AND neighbour strong), hysteresis, time-to-trigger ---
 EV_T1 = 0.40            # serving (optical) threshold
 EV_HYS = 0.05           # optical hysteresis: enter below T1 - HYS, leave above T1 + HYS
-EV_T2 = -65.0           # neighbour (Wi-Fi) threshold, dBm
+
 EV_HYS_DB = 1.0
+EV_T2 = WIFI_GATE - EV_HYS_DB   # Wi-Fi: B enters above EV_T2 + EV_HYS_DB = WIFI_GATE, dBm
+
 EV_TTT = 3              # time-to-trigger, samples
 EV_TTT_BACK = 10
 
